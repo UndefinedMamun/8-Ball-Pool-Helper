@@ -29,24 +29,27 @@ var sketch = function (p5) {
   // draw the guidelines
   p5.draw = function () {
     p5.clear();
-    // set stroke weight
-    p5.strokeWeight(2);
-    // set transparency
-    p5.stroke(255, 30);
 
-    // Top Pockets
-    p5.line(tableX + 2, tableY + 2, p5.mouseX, p5.mouseY); // Top-Left
-    p5.line(tableX + tableW / 2, tableY, p5.mouseX, p5.mouseY); // Top-Middle
-    p5.line(tableX + tableW - 2, tableY + 2, p5.mouseX, p5.mouseY); // Top-Right
+    if (showLines) {
+      // set stroke weight
+      p5.strokeWeight(2);
+      // set transparency
+      p5.stroke(255, 30);
 
-    // Bottom Pockets
-    p5.line(tableX + 5, tableY + tableH - 5, p5.mouseX, p5.mouseY); // Bottom-Left
-    p5.line(tableX + tableW / 2, tableY + tableH, p5.mouseX, p5.mouseY); // Bottom-Middle
-    p5.line(tableX + tableW, tableY + tableH, p5.mouseX, p5.mouseY); // Bottom-Right
+      // Top Pockets
+      p5.line(tableX, tableY, p5.mouseX, p5.mouseY); // Top-Left
+      p5.line(tableX + tableW / 2, tableY, p5.mouseX, p5.mouseY); // Top-Middle
+      p5.line(tableX + tableW, tableY, p5.mouseX, p5.mouseY); // Top-Right
 
-    // increase the transparency of the circle
-    p5.stroke(255, 100);
-    p5.ellipse(p5.mouseX, p5.mouseY, 16);
+      // Bottom Pockets
+      p5.line(tableX, tableY + tableH, p5.mouseX, p5.mouseY); // Bottom-Left
+      p5.line(tableX + tableW / 2, tableY + tableH, p5.mouseX, p5.mouseY); // Bottom-Middle
+      p5.line(tableX + tableW, tableY + tableH, p5.mouseX, p5.mouseY); // Bottom-Right
+
+      // increase the transparency of the circle
+      p5.stroke(255, 100);
+      p5.ellipse(p5.mouseX, p5.mouseY, 16);
+    }
   }
   // change the layout if mouse is moved and SHIFT key is pressed
   p5.mouseMoved = function () {
