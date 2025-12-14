@@ -37,14 +37,23 @@ var sketch = function (p5) {
       p5.stroke(255, 30);
 
       // Top Pockets
-      p5.line(tableX, tableY, p5.mouseX, p5.mouseY); // Top-Left
-      p5.line(tableX + tableW / 2, tableY, p5.mouseX, p5.mouseY); // Top-Middle
-      p5.line(tableX + tableW, tableY, p5.mouseX, p5.mouseY); // Top-Right
+      p5.line(tableX + 3, tableY + 3, p5.mouseX, p5.mouseY); // Top-Left
+      p5.line(tableX + tableW / 2, tableY - 2, p5.mouseX, p5.mouseY); // Top-Middle
+      p5.line(tableX + tableW - 3, tableY + 2, p5.mouseX, p5.mouseY); // Top-Right
 
       // Bottom Pockets
-      p5.line(tableX, tableY + tableH, p5.mouseX, p5.mouseY); // Bottom-Left
-      p5.line(tableX + tableW / 2, tableY + tableH, p5.mouseX, p5.mouseY); // Bottom-Middle
-      p5.line(tableX + tableW, tableY + tableH, p5.mouseX, p5.mouseY); // Bottom-Right
+      p5.line(tableX + 3, tableY + tableH - 3, p5.mouseX, p5.mouseY); // Bottom-Left
+      p5.line(tableX + tableW / 2, tableY + tableH + 3, p5.mouseX, p5.mouseY); // Bottom-Middle
+      p5.line(tableX + tableW - 3, tableY + tableH - 3, p5.mouseX, p5.mouseY); // Bottom-Right
+
+      // Draw circles at pocket positions for visual debugging
+      p5.ellipse(tableX + 3, tableY + 3, 37); // Top-Left (Corner)
+      p5.ellipse(tableX + tableW / 2, tableY - 4, 35); // Top-Middle
+      p5.ellipse(tableX + tableW - 3, tableY + 3, 38); // Top-Right (Corner)
+
+      p5.ellipse(tableX + 3, tableY + tableH - 3, 37); // Bottom-Left (Corner)
+      p5.ellipse(tableX + tableW / 2, tableY + tableH + 4, 35); // Bottom-Middle
+      p5.ellipse(tableX + tableW - 3, tableY + tableH - 3, 38); // Bottom-Right (Corner)
 
       // increase the transparency of the circle
       p5.stroke(255, 100);
